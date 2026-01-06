@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Deepfake Detection</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background: #0d1117;
+            color: #fff;
+            font-family: "Poppins", sans-serif;
+        }
+        .navbar {
+            background-color: #161b22;
+        }
+        .container {
+            margin-top: 100px;
+            max-width: 600px;
+            text-align: center;
+        }
+        .card {
+            background-color: #1f2937;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.1);
+        }
+        input[type="file"] {
+            margin: 20px 0;
+        }
+        .btn-custom {
+            background-color: #2563eb;
+            color: white;
+            border-radius: 8px;
+        }
+        .btn-custom:hover {
+            background-color: #1d4ed8;
+        }
+        video {
+            margin-top: 20px;
+            width: 100%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Deepfake Detection</a>
+        <div class="d-flex">
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Detection Upload Form -->
+<div class="container">
+    <div class="card">
+        <h2>Upload a Video for Deepfake Detection</h2>
+        <form action="{{ url_for('detection') }}" method="POST" enctype="multipart/form-data">
+            <input type="file" name="video" accept="video/*" class="form-control" required>
+            <button type="submit" class="btn btn-custom mt-3">Detect</button>
+        </form>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert alert-warning mt-3">
+                    {% for message in messages %}
+                        {{ message }}<br>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    </div>
+</div>
+
+</body>
+</html>
